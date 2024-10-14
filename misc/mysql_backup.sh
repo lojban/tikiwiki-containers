@@ -30,8 +30,7 @@ mysql tiki -e 'delete from tiki_actionlog where lastmodif < UNIX_TIMESTAMP(CURRE
 #********************
 
 # Only do the big jobs once a month
-# if [ "$(date +%-d)" -eq 1 ]
-if :
+if [ "$(date +%-d)" -eq 1 ]
 then
   # Repairs brokenness
   /usr/bin/mysqlcheck --all-databases --auto-repair
