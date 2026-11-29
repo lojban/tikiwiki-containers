@@ -25,6 +25,7 @@ RUN php console.php installer:lock
 
 # Apache configs, including redirects and support for haproxy upstream
 RUN ln -s /etc/apache2/mods-available/remoteip.load /etc/apache2/mods-enabled/remoteip.load 
+RUN ln -s /etc/apache2/mods-available/rewrite.load /etc/apache2/mods-enabled/rewrite.load
 COPY misc/httpd_tiki.conf /etc/apache2/conf-enabled/
 # Allow http://tiki.lojban.org/img/lojban/lojban_flag.ico to work
 RUN sed -r -i 's/\|png\|/|png|ico|/g' /var/www/html/img/.htaccess

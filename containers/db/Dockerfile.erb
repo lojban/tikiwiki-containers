@@ -20,6 +20,7 @@ RUN find / -xdev -group 999 -ls
 # Backups
 RUN mkdir -p /home/mysql/
 RUN chown mysql:mysql /home/mysql/
+RUN usermod -d /home/mysql mysql
 COPY misc/my.cnf /home/mysql/.my.cnf
 COPY misc/mysql_backup.sh /usr/local/bin/mysql_backup.sh
 RUN chmod 755 /usr/local/bin/mysql_backup.sh
